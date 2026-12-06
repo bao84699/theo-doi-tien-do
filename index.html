@@ -1,0 +1,196 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nhóm 5. — Nhật ký & Giám sát Dự án Tuần</title>
+  <meta name="description" content="Hệ thống quản lý nhật ký dự án hàng tuần và giám sát tiến độ Nhóm 5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230D234B'/%3E%3Crect x='14' y='18' width='36' height='26' rx='11' fill='%23FBF7F0'/%3E%3Crect x='19' y='23' width='26' height='16' rx='7' fill='%230D234B'/%3E%3Ccircle cx='27' cy='30' r='2.8' fill='%23ffffff'/%3E%3Ccircle cx='37' cy='30' r='2.8' fill='%23ffffff'/%3E%3Cpath d='M28 34.5q4 3 8 0' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Ambient geometric lines inspired by Study Craft & Momo -->
+  <div class="ambient-bg" aria-hidden="true">
+    <svg class="ambient-lines" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path d="M-80 180 L380 -60 M280 940 L920 -60 M960 940 L1520 120 M-60 720 L540 940" stroke="rgba(110,120,210,0.16)" stroke-width="1.5" fill="none" />
+      <circle cx="1280" cy="140" r="220" fill="rgba(255,255,255,0.28)" />
+      <circle cx="140" cy="780" r="260" fill="rgba(251,241,227,0.55)" />
+    </svg>
+  </div>
+
+  <!-- Main Floating Workspace Shell -->
+  <div class="app-viewport">
+    <div class="app-shell" id="appShell">
+
+      <!-- VIEW 1: PASSCODE AUTH SCREEN -->
+      <section class="view-auth" id="viewAuth" aria-label="Xác thực Passcode">
+        <div class="auth-topbar">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">
+              <span></span><span></span>
+            </div>
+            <div>
+              <div class="brand-title">Nhóm 5<span class="brand-dot">.</span></div>
+              <div class="brand-sub">Project Journal &amp; Mentor Hub</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-grid">
+          <!-- Left Editorial & Mascot Showcase (Volty + Momo) -->
+          <div class="auth-showcase">
+            <div class="showcase-card">
+              <div class="showcase-pill">Không gian báo cáo tuần · Nhóm 5</div>
+              <h1 class="showcase-heading">
+                Theo dõi tiến độ<br />
+                gọn gàng mỗi tuần<span class="brand-dot">.</span>
+              </h1>
+              <p class="showcase-desc">
+                Nhập mã Passcode 6 số cá nhân để truy cập đúng không gian của bạn:
+                Mentee nộp nhật ký riêng tư hoặc Mentor giám sát, chấm điểm &amp; xuất báo cáo Word.
+              </p>
+
+              <div class="showcase-mascot-stage">
+                <div id="authMascotSlot" class="mascot-float"></div>
+                <div class="momo-float" id="authMomoSlot"></div>
+                <div class="quote-badge">
+                  <span class="quote-heart">♥</span>
+                  <span>“Mỗi dòng nhật ký đều giữ nhịp tiến độ của cả nhóm.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Passcode Verification Card -->
+          <div class="auth-form-col">
+            <div class="auth-card">
+              <div class="auth-card-head">
+                <span class="eyebrow">Xác thực danh tính</span>
+                <h2>Nhập Passcode 6 số</h2>
+                <p>Hệ thống đối chiếu trực tiếp với danh sách <code>Users</code> trên Google Sheets và điều hướng tự động theo vai trò.</p>
+              </div>
+
+              <form id="passcodeForm" autocomplete="off" novalidate>
+                <div class="otp-group" role="group" aria-label="Mã Passcode 6 chữ số">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-idx="0" aria-label="Chữ số thứ 1" />
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-idx="1" aria-label="Chữ số thứ 2" />
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-idx="2" aria-label="Chữ số thứ 3" />
+                  <span class="otp-sep" aria-hidden="true">–</span>
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-idx="3" aria-label="Chữ số thứ 4" />
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-idx="4" aria-label="Chữ số thứ 5" />
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-idx="5" aria-label="Chữ số thứ 6" />
+                </div>
+
+                <div class="auth-helper-row">
+                  <span class="helper-hint">Hỗ trợ dán (Ctrl+V) chuỗi 6 số</span>
+                  <button type="button" class="link-btn" id="btnClearOtp">Xóa nhanh</button>
+                </div>
+
+                <div class="auth-error" id="authError" role="alert" hidden></div>
+
+                <button type="submit" class="btn-primary-dark btn-full" id="btnVerifyPasscode">
+                  <span class="btn-label">Xác nhận &amp; Đăng nhập</span>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </form>
+</div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: AUTHENTICATED WORKSPACE (MENTOR OR MENTEE) -->
+      <section class="view-workspace" id="viewWorkspace" hidden>
+  <header class="top-nav-bar">
+    <div class="dock-brand"><div class="dock-logo">N5</div><span class="dock-brand-text">Nhóm 5<span class="brand-dot">.</span></span></div>
+    <nav class="dock-nav" id="dockNav" aria-label="Điều hướng chính"></nav>
+    <div class="top-nav-actions">
+      <button type="button" class="pill-btn nav-ghost" id="btnConnBadge" title="Trạng thái kết nối"><span class="status-dot" id="wsConnDot"></span><span id="wsConnText">Chưa kết nối</span></button>
+      <button type="button" class="pill-btn nav-ghost" id="btnRefreshData"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Làm mới</span></button>
+      <button type="button" class="pill-btn nav-light" id="btnHeaderExport" hidden><span>Xuất .docx</span></button>
+      <button type="button" class="dock-btn" id="btnDockSettings" title="Cấu hình kết nối Google Sheets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div class="user-chip nav-user" id="userChip"><div class="user-avatar" id="userAvatar">NB</div><div class="user-chip-info"><strong id="userChipName">—</strong><span id="userChipRole">—</span></div></div>
+      <button type="button" class="dock-btn dock-logout" id="btnLogout" title="Đăng xuất"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="dock-label">Đăng xuất</span></button>
+      <button type="button" id="btnLogoutMobile" hidden></button>
+    </div>
+  </header>
+  <div class="workspace-main">
+    <div class="ws-greeting"><h1 id="wsGreetingTitle">Xin chào</h1><p id="wsGreetingSub">Nhóm 5 · Nhật ký dự án hàng tuần</p></div>
+    <main class="ws-body" id="menteeContainer" hidden></main>
+    <main class="ws-body" id="mentorContainer" hidden></main>
+  </div>
+</section>
+
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE APPS SCRIPT CONNECTION CONFIG -->
+  <div class="modal-backdrop" id="modalSettings" hidden aria-modal="true" role="dialog" aria-labelledby="modalSettingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Kết nối Backend</span>
+          <h3 id="modalSettingsTitle">Google Apps Script Web App</h3>
+        </div>
+        <button type="button" class="icon-close" id="btnCloseSettings" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc">
+          Dán URL triển khai Web App (<code>https://script.google.com/macros/s/.../exec</code>) từ file <code>Code.gs</code> để đồng bộ trực tiếp với Google Sheets của Nhóm 5.
+          Passcode không được lưu trong mã nguồn; chỉ được đối chiếu trực tiếp trên Google Sheet.
+        </p>
+
+        <label class="field-label" for="inputApiUrl">URL Web App Google Apps Script</label>
+        <input type="url" class="text-input mono-input" id="inputApiUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+
+        <div class="conn-test-result" id="connTestResult" hidden></div>
+
+        <div class="modal-actions">
+          <button type="button" class="pill-btn pill-outline" id="btnTestConn">Kiểm tra kết nối</button>
+                    <button type="button" class="pill-btn pill-dark" id="btnSaveApiUrl">Lưu cấu hình</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COPY REMINDER MESSAGE -->
+  <div class="modal-backdrop" id="modalReminder" hidden aria-modal="true" role="dialog" aria-labelledby="modalReminderTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Nhắc nộp nhật ký</span>
+          <h3 id="modalReminderTitle">Tin nhắn gửi nhóm chat</h3>
+        </div>
+        <button type="button" class="icon-close" id="btnCloseReminder" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="reminderMeta"></p>
+        <textarea class="text-area" id="reminderTextarea" rows="7"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="pill-btn pill-outline" id="btnCloseReminder2">Đóng</button>
+          <button type="button" class="pill-btn pill-dark" id="btnCopyReminderConfirm">Copy tin nhắn</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Libraries (Chart.js & docx.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/mascots.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/mentee.js"></script>
+  <script src="js/exportDocx.js"></script>
+  <script src="js/mentor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
